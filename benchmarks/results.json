@@ -1,0 +1,35 @@
+[
+  {
+    "mode": "cold_engine_compile_and_run",
+    "iterations": 30,
+    "p50_us": 8176,
+    "p95_us": 9346,
+    "p99_us": 15943,
+    "mean_us": 8393.633333333333,
+    "ops_per_sec": 119.13791802516987,
+    "duplicate_side_effects": 0,
+    "audit_verified": true
+  },
+  {
+    "mode": "precompiled_fresh_journal_fsync",
+    "iterations": 120,
+    "p50_us": 5914,
+    "p95_us": 6868,
+    "p99_us": 7319,
+    "mean_us": 5945.591666666666,
+    "ops_per_sec": 168.19183961226176,
+    "duplicate_side_effects": 0,
+    "audit_verified": true
+  },
+  {
+    "mode": "precompiled_crc32_replay",
+    "iterations": 120,
+    "p50_us": 774,
+    "p95_us": 1118,
+    "p99_us": 1779,
+    "mean_us": 835.275,
+    "ops_per_sec": 1197.210499536081,
+    "duplicate_side_effects": 0,
+    "audit_verified": true
+  }
+]

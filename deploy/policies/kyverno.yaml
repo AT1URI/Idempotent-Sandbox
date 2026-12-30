@@ -1,0 +1,52 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: idempotent-sandbox-verify-cosign
+spec:
+  validationFailureAction: Enforce
+  background: false
+  rules:
+    - name: verify-ghcr-signature
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+              namespaces: ["idempotent-sandbox"]
+      verifyImages:
+        - imageReferences:
+            - "ghcr.io/at1uri/idempotent-sandbox*"
+          attestors:
+            - entries:
+                - keyless:
+                    subject: "https://github.com/AT1URI/Idempotent-Sandbox/.github/workflows/ci.yaml@*"
+                    issuer: "https://token.actions.githubusercontent.com"
+                    rekor:
+                      url: https://rekor.sigstore.dev
+---
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: idempotent-sandbox-require-restricted
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: enforce-restricted-pod
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+              namespaces: ["idempotent-sandbox"]
+      validate:
+        message: "Sandbox runtime pods must run non-root with readOnlyRootFilesystem, pinned tags, and drop ALL capabilities."
+        pattern:
+          spec:
+            securityContext:
+              runAsNonRoot: true
+            containers:
+              - image: "!*:latest"
+                securityContext:
+                  allowPrivilegeEscalation: false
+                  readOnlyRootFilesystem: true
+                  capabilities:
+                    drop: ["ALL"]

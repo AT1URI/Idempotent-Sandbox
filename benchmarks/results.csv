@@ -1,0 +1,4 @@
+mode,iterations,p50_us,p95_us,p99_us,mean_us,ops_per_sec,duplicate_side_effects,audit_verified
+cold_engine_compile_and_run,30,8176,9346,15943,8393.63,119.14,0,true
+precompiled_fresh_journal_fsync,120,5914,6868,7319,5945.59,168.19,0,true
+precompiled_crc32_replay,120,774,1118,1779,835.27,1197.21,0,true

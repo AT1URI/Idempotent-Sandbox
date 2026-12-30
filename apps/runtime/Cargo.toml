@@ -1,0 +1,25 @@
+[package]
+name = "idempotent-sandbox"
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+description = "Capability-isolated WebAssembly sandbox with fuel/epoch preemption, memory caps, CRC32 durable step replay, and SHA-256 hash-chained audit logging."
+default-run = "idempotent-sandbox"
+
+[dependencies]
+axum = "0.8"
+crc32fast = "1"
+prometheus-client = "0.23"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "sync", "time"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["limit", "request-id", "trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "json"] }
+wasmtime = "30"
+wat = "1"
+
+[dev-dependencies]
+http-body-util = "0.1"
