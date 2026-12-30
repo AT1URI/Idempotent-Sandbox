@@ -27,7 +27,7 @@ Executing untrusted agent code or third-party plugins creates four orthogonal ri
 
 ## Defense-in-Depth & Production Boundaries
 
-- **Kubernetes/Container layer:** `gcr.io/distroless/cc-debian12:nonroot` (`65532:65532`), `readOnlyRootFilesystem: true`, `allowPrivilegeEscalation: false`, `capabilities.drop: ["ALL"]`, `seccompProfile: RuntimeDefault`, default-deny `NetworkPolicy`, and Kyverno keyless Cosign signature verification.
+- **Kubernetes/Container layer:** `gcr.io/distroless/cc-debian13:nonroot` (`65532:65532`), `readOnlyRootFilesystem: true`, `allowPrivilegeEscalation: false`, `capabilities.drop: ["ALL"]`, `seccompProfile: RuntimeDefault`, default-deny `NetworkPolicy`, and Kyverno keyless Cosign signature verification.
 - **Explicit limitation (Wasm vs. microVM):** WebAssembly protects against logical bugs and resource abuse inside a trusted runtime engine, **not** speculative-execution side channels (Spectre) or zero-day JIT vulnerabilities across mutually hostile tenants. Multi-tenant hostile production platforms layer **Firecracker microVMs** (hardware VT-x/AMD-V isolation) or **Landlock + strict seccomp-BPF** outside the Wasmtime host process.
 - **Local journal limitation:** In `deploy/k8s/runtime.yaml`, `emptyDir` demonstrates single-pod crash recovery; multi-replica failover across terminated pods requires a replicated WAL store (PostgreSQL, etcd/Raft, or object-store-backed durable queue).
 

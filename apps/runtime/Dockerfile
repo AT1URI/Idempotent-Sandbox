@@ -6,7 +6,7 @@ COPY src ./src
 RUN cargo build --release --locked --bin idempotent-sandbox \
     && strip target/release/idempotent-sandbox
 
-FROM gcr.io/distroless/cc-debian12:nonroot
+FROM gcr.io/distroless/cc-debian13:nonroot
 
 COPY --from=builder /src/target/release/idempotent-sandbox /usr/local/bin/idempotent-sandbox
 
